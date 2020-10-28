@@ -4,14 +4,14 @@
 set -euo pipefail
 
 if [[ $# -ne 1 ]]; then
-	echo "Usage: $0 <image>"
-	exit 1
+    echo "Usage: $0 <image>"
+    exit 1
 fi
 
 MNTDIR=/mnt/pi
 
 if [[ ! -e $MNTDIR ]]; then
-	sudo mkdir "$MNTDIR"
+    sudo mkdir "$MNTDIR"
 fi
 
 sudo mount -o loop,offset=272629760 $1 "$MNTDIR"
